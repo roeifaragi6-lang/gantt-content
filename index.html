@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גאנט תוכן – לוח שנה סושיאל</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #222536;
+  --surface3: #2a2e42;
+  --border: #2e3248;
+  --text: #e8eaf0;
+  --text-muted: #7b80a0;
+  --accent: #6c63ff;
+  --fb: #1877F2;
+  --ig-from: #f09433;
+  --ig-to: #bc2a8d;
+  --green: #22c55e;
+  --red: #ef4444;
+  --card-radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 24px;
+  direction: rtl;
+}
+
+/* ─── HEADER ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.header-left h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #a78bfa, #6c63ff, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+.header-left p { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+.header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn {
+  border: none;
+  border-radius: 40px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #38bdf8);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(108,99,255,0.5); }
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface3); color: var(--text); }
+.btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; }
+.btn-danger:hover { background: rgba(239,68,68,0.25); }
+.btn-edit { background: rgba(108,99,255,0.15); color: #a78bfa; border: 1px solid rgba(108,99,255,0.3); border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; }
+.btn-edit:hover { background: rgba(108,99,255,0.25); }
+
+/* ─── STATS ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+.stat-card.purple::before { background: linear-gradient(90deg, var(--accent), #a78bfa); }
+.stat-card.blue::before   { background: linear-gradient(90deg, var(--fb), #38bdf8); }
+.stat-card.ig::before     { background: linear-gradient(90deg, var(--ig-from), var(--ig-to)); }
+.stat-card.green::before  { background: linear-gradient(90deg, var(--green), #86efac); }
+.stat-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+.stat-value { font-size: 2.4rem; font-weight: 900; line-height: 1; transition: all 0.3s; }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+/* ─── SECTION TITLE ─── */
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ─── GANTT ─── */
+.gantt-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.gantt-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gantt-header h3 { font-size: 1.05rem; font-weight: 700; }
+.gantt-body { padding: 20px 24px; overflow-x: auto; }
+.gantt-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 32px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.gantt-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-align: left; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt-track { position: relative; height: 32px; background: var(--surface3); border-radius: 8px; min-width: 280px; cursor: pointer; }
+.gantt-track:hover .gantt-bar { filter: brightness(1.15); }
+.gantt-bar {
+  position: absolute;
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: filter 0.2s;
+  cursor: pointer;
+}
+.gantt-bar.fb-bar  { background: linear-gradient(90deg, var(--fb), #38bdf8); color: #fff; }
+.gantt-bar.ig-bar  { background: linear-gradient(90deg, var(--ig-from), var(--ig-to)); color: #fff; }
+.gantt-row-delete { opacity: 0; transition: opacity 0.2s; cursor: pointer; background: none; border: none; color: var(--red); font-size: 1rem; padding: 4px; border-radius: 6px; display: flex; align-items: center; }
+.gantt-row:hover .gantt-row-delete { opacity: 1; }
+.gantt-row-delete:hover { background: rgba(239,68,68,0.15); }
+.week-labels { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-muted); padding: 0 2px; min-width: 280px; }
+.gantt-week-markers { display: grid; grid-template-columns: 140px 1fr 32px; gap: 12px; margin-bottom: 8px; }
+.gantt-hint { font-size: 0.73rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
+.gantt-empty { text-align: center; padding: 32px; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ─── TWO-COL ─── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: start;
+}
+
+/* ─── POST CARDS ─── */
+.posts-list { display: flex; flex-direction: column; gap: 12px; }
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 14px 14px 14px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.post-card:hover { transform: translateX(-3px); box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+.post-card.facebook { border-right: 3px solid var(--fb); }
+.post-card.instagram { border-right: 3px solid var(--ig-from); }
+.platform-badge {
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 60px;
+}
+.platform-badge.fb { background: rgba(24,119,242,0.15); color: #60a5fa; border: 1px solid rgba(24,119,242,0.3); }
+.platform-badge.ig { background: rgba(240,148,51,0.12); color: #fdba74; border: 1px solid rgba(240,148,51,0.3); }
+.platform-icon { font-size: 1.2rem; }
+.platform-name { font-size: 0.62rem; }
+.post-content { flex: 1; min-width: 0; }
+.post-date { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; flex-shrink: 0; }
+.post-text { font-size: 0.87rem; line-height: 1.55; color: var(--text); word-break: break-word; }
+.post-actions { display: flex; flex-direction: column; gap: 4px; opacity: 0; transition: opacity 0.2s; flex-shrink: 0; }
+.post-card:hover .post-actions { opacity: 1; }
+.post-preview { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
+.post-card.facebook .post-preview { background: linear-gradient(90deg, transparent, rgba(24,119,242,0.5), transparent); }
+.post-card.instagram .post-preview { background: linear-gradient(90deg, transparent, rgba(240,148,51,0.5), transparent); }
+.add-post-btn {
+  border: 2px dashed var(--border);
+  border-radius: var(--card-radius);
+  padding: 14px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: none;
+  width: 100%;
+  font-family: 'Heebo', sans-serif;
+}
+.add-post-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(108,99,255,0.05); }
+.posts-empty { text-align: center; padding: 32px; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ─── CALENDAR ─── */
+.calendar-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius); overflow: hidden; }
+.calendar-header { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.calendar-header h3 { font-size: 1rem; font-weight: 700; }
+.month-badge { background: var(--surface3); border: 1px solid var(--border); border-radius: 8px; padding: 4px 12px; font-size: 0.76rem; color: var(--text-muted); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: 12px; gap: 3px; }
+.cal-day-name { text-align: center; font-size: 0.65rem; font-weight: 700; color: var(--text-muted); padding: 5px 2px; letter-spacing: 0.2px; }
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 2px 2px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-height: 44px;
+  position: relative;
+  transition: background 0.15s;
+}
+.cal-cell.empty { visibility: hidden; pointer-events: none; }
+.cal-cell.has-post { background: var(--surface2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+.cal-cell.has-post:hover { background: var(--surface3); }
+.day-num { font-size: 0.73rem; font-weight: 600; }
+.post-dots { display: flex; gap: 2px; margin-top: 3px; flex-wrap: wrap; justify-content: center; }
+.pdot { width: 6px; height: 6px; border-radius: 50%; }
+.pdot.fb  { background: var(--fb); }
+.pdot.ig  { background: linear-gradient(135deg, var(--ig-from), var(--ig-to)); }
+.cal-legend { display: flex; gap: 14px; padding: 0 16px 12px; font-size: 0.73rem; color: var(--text-muted); align-items: center; flex-wrap: wrap; }
+.cal-legend span { display: flex; align-items: center; gap: 5px; }
+
+/* ─── YEARLY ─── */
+.yearly-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius); overflow: hidden; margin-bottom: 32px; }
+.yearly-header { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.yearly-header h3 { font-size: 1.05rem; font-weight: 700; }
+.months-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 18px 20px; }
+.month-pill {
+  border-radius: 10px;
+  padding: 11px 8px;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.month-pill:hover { border-color: var(--accent); background: rgba(108,99,255,0.05); }
+.month-pill.active {
+  background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(56,189,248,0.1));
+  border-color: rgba(108,99,255,0.5);
+  box-shadow: 0 4px 16px rgba(108,99,255,0.2);
+}
+.month-pill.empty-m { background: var(--surface2); opacity: 0.55; }
+.month-name { font-size: 0.8rem; font-weight: 600; }
+.month-count { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+.month-pill.active .month-count { color: #a78bfa; font-weight: 700; }
+.yearly-note { padding: 0 22px 16px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.2s;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.modal-header h2 { font-size: 1.2rem; font-weight: 800; }
+.modal-close { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+.form-group { margin-bottom: 18px; }
+.form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; display: block; }
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  direction: rtl;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-select option { background: var(--surface2); }
+.platform-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.platform-option {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface2);
+}
+.platform-option.selected-fb { border-color: var(--fb); background: rgba(24,119,242,0.1); }
+.platform-option.selected-ig { border-color: var(--ig-from); background: rgba(240,148,51,0.1); }
+.platform-option .opt-icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+.platform-option .opt-name { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.platform-option.selected-fb .opt-name { color: #60a5fa; }
+.platform-option.selected-ig .opt-name { color: #fdba74; }
+.modal-footer { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-start; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  z-index: 2000;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+  .months-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  body { padding: 16px 12px; }
+  .header-left h1 { font-size: 1.4rem; }
+  .gantt-row { grid-template-columns: 90px 1fr 28px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <div class="header-left">
+    <h1 id="dashTitle">גאנט תוכן – דצמבר 2010</h1>
+    <p>לוח תכנון תוכן לרשתות חברתיות · עסק בתחום הפרחים 🌸</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="exportData()">⬇ ייצוא JSON</button>
+    <button class="btn btn-primary" onclick="openModal()">+ הוסף פוסט</button>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-grid">
+  <div class="stat-card purple">
+    <span class="stat-icon">📅</span>
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">סה"כ פוסטים מתוכננים</div>
+  </div>
+  <div class="stat-card blue">
+    <span class="stat-icon">👍</span>
+    <div class="stat-value" id="statFb">0</div>
+    <div class="stat-label">פוסטים לפייסבוק</div>
+  </div>
+  <div class="stat-card ig">
+    <span class="stat-icon">📸</span>
+    <div class="stat-value" id="statIg">0</div>
+    <div class="stat-label">פוסטים לאינסטגרם</div>
+  </div>
+  <div class="stat-card green">
+    <span class="stat-icon">📆</span>
+    <div class="stat-value" id="statMonths">0</div>
+    <div class="stat-label">חודשים פעילים</div>
+  </div>
+</div>
+
+<!-- ═══ GANTT ═══ -->
+<p class="section-title">ציר זמן גאנט</p>
+<div class="gantt-wrap">
+  <div class="gantt-header">
+    <h3>📊 פריסת הפוסטים לאורך החודש</h3>
+    <span id="ganttMeta" style="font-size:0.8rem;color:var(--text-muted)"></span>
+  </div>
+  <div class="gantt-body" id="ganttBody"></div>
+</div>
+
+<!-- ═══ POSTS + CALENDAR ═══ -->
+<p class="section-title">כרטיסי תוכן ולוח שנה</p>
+<div class="two-col">
+  <div>
+    <div class="posts-list" id="postsList"></div>
+    <button class="add-post-btn" onclick="openModal()" style="margin-top:12px">+ הוסף פוסט חדש</button>
+  </div>
+  <div class="calendar-wrap">
+    <div class="calendar-header">
+      <h3 id="calTitle">📅 דצמבר 2010</h3>
+      <span class="month-badge" id="calBadge"></span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><span class="pdot fb" style="display:inline-block"></span> פייסבוק</span>
+      <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#f09433,#bc2a8d)"></span> אינסטגרם</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ YEARLY ═══ -->
+<p class="section-title">סקירה שנתית — 2010–2011</p>
+<div class="yearly-wrap">
+  <div class="yearly-header"><h3>📆 סטטוס חודשים בתכנית השנתית</h3></div>
+  <div class="months-grid" id="monthsGrid"></div>
+  <div class="yearly-note" id="yearlyNote"></div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div style="text-align:center;padding:20px 0 8px;color:var(--text-muted);font-size:0.76rem;border-top:1px solid var(--border);">
+  גאנט תוכן · עסק פרחים · 2010–2011 · שינויים נשמרים אוטומטית בדפדפן
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">הוסף פוסט חדש</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">פלטפורמה</label>
+      <div class="platform-selector">
+        <div class="platform-option selected-fb" id="optFb" onclick="selectPlatform('facebook')">
+          <span class="opt-icon">👍</span>
+          <span class="opt-name">Facebook</span>
+        </div>
+        <div class="platform-option" id="optIg" onclick="selectPlatform('instagram')">
+          <span class="opt-icon">📸</span>
+          <span class="opt-name">Instagram</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">יום בחודש</label>
+        <input class="form-input" type="number" id="fDay" min="1" max="31" placeholder="1–31" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">חודש / שנה</label>
+        <select class="form-select" id="fMonth">
+          <option value="2010-12">דצמבר 2010</option>
+          <option value="2011-02">פברואר 2011</option>
+          <option value="2011-03">מרץ 2011</option>
+          <option value="2011-04">אפריל 2011</option>
+          <option value="2011-05">מאי 2011</option>
+          <option value="2011-06">יוני 2011</option>
+          <option value="2011-07">יולי 2011</option>
+          <option value="2011-08">אוגוסט 2011</option>
+          <option value="2011-09">ספטמבר 2011</option>
+          <option value="2011-10">אוקטובר 2011</option>
+          <option value="2011-11">נובמבר 2011</option>
+          <option value="2011-12">דצמבר 2011</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">תוכן הפוסט</label>
+      <textarea class="form-textarea" id="fText" placeholder="כתבו את תוכן הפוסט כאן..."></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="modalSaveBtn" onclick="savePost()">💾 שמור</button>
+      <button class="btn btn-ghost" onclick="closeModal()">ביטול</button>
+      <button class="btn btn-danger" id="modalDeleteBtn" onclick="deleteCurrentPost()" style="margin-right:auto;display:none">🗑 מחק פוסט</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const MONTHS = [
+  { key: '2010-12', label: 'דצמבר \'10',  year: 2010, month: 11, days: 31, startDay: 3 }, // startDay: 0=Sun…6=Sat, Dec1,2010=Wed=4 → in RTL grid שבת=0 ראשון=6
+  { key: '2011-02', label: 'פברואר \'11', year: 2011, month: 1,  days: 28, startDay: 1 },
+  { key: '2011-03', label: 'מרץ \'11',    year: 2011, month: 2,  days: 31, startDay: 1 },
+  { key: '2011-04', label: 'אפריל \'11',  year: 2011, month: 3,  days: 30, startDay: 4 },
+  { key: '2011-05', label: 'מאי \'11',    year: 2011, month: 4,  days: 31, startDay: 6 },
+  { key: '2011-06', label: 'יוני \'11',   year: 2011, month: 5,  days: 30, startDay: 2 },
+  { key: '2011-07', label: 'יולי \'11',   year: 2011, month: 6,  days: 31, startDay: 4 },
+  { key: '2011-08', label: 'אוגוסט \'11', year: 2011, month: 7,  days: 31, startDay: 0 },
+  { key: '2011-09', label: 'ספטמבר \'11', year: 2011, month: 8,  days: 30, startDay: 3 },
+  { key: '2011-10', label: 'אוקטובר \'11',year: 2011, month: 9,  days: 31, startDay: 5 },
+  { key: '2011-11', label: 'נובמבר \'11', year: 2011, month: 10, days: 30, startDay: 1 },
+  { key: '2011-12', label: 'דצמבר \'11',  year: 2011, month: 11, days: 31, startDay: 3 },
+];
+
+const MONTH_NAMES_HE = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const DAY_NAMES_HE = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+
+const DEFAULT_POSTS = [
+  { id: 1, platform: 'instagram', month: '2010-12', day: 5,  text: 'תמונות של פרחים יפים להתחיל איתם את השבוע 🌸' },
+  { id: 2, platform: 'facebook',  month: '2010-12', day: 6,  text: 'מאמר המלצה לטיולים בסופ"ש – פריחה 🚶' },
+  { id: 3, platform: 'facebook',  month: '2010-12', day: 9,  text: 'פוסט: "ספרו לנו איך הייתה השבת בחיק הטבע" 🌿' },
+  { id: 4, platform: 'facebook',  month: '2010-12', day: 13, text: 'פוסט: "פרחים שאפשר לשלב עם סופגניות" 🍩🌺' },
+  { id: 5, platform: 'facebook',  month: '2010-12', day: 16, text: 'תמונה של סופגנייה – שלחו לנו את הסופגנייה המנצחת, הזוכה יזכה בזר פרחים קטן! 🏆🌸' },
+];
+
+// ─── STATE ──────────────────────────────────────────────
+let posts = loadPosts();
+let activeMonth = '2010-12';
+let editingId = null;
+let formPlatform = 'facebook';
+
+function loadPosts() {
+  try {
+    const saved = localStorage.getItem('gantt_posts_v1');
+    if (saved) return JSON.parse(saved);
+  } catch(e) {}
+  return DEFAULT_POSTS.map(p => ({...p}));
+}
+
+function savePosts() {
+  localStorage.setItem('gantt_posts_v1', JSON.stringify(posts));
+}
+
+function nextId() {
+  return posts.length ? Math.max(...posts.map(p => p.id)) + 1 : 1;
+}
+
+// ─── RENDER ─────────────────────────────────────────────
+function render() {
+  savePosts();
+  renderStats();
+  renderGantt();
+  renderPostCards();
+  renderCalendar();
+  renderYearly();
+}
+
+function renderStats() {
+  const total = posts.length;
+  const fb    = posts.filter(p => p.platform === 'facebook').length;
+  const ig    = posts.filter(p => p.platform === 'instagram').length;
+  const activeMonths = new Set(posts.map(p => p.month)).size;
+  document.getElementById('statTotal').textContent   = total;
+  document.getElementById('statFb').textContent      = fb;
+  document.getElementById('statIg').textContent      = ig;
+  document.getElementById('statMonths').textContent  = activeMonths;
+}
+
+function renderGantt() {
+  const monthPosts = posts.filter(p => p.month === activeMonth).sort((a,b) => a.day - b.day);
+  const meta = document.getElementById('ganttMeta');
+  const body = document.getElementById('ganttBody');
+  const minfo = MONTHS.find(m => m.key === activeMonth);
+  const totalDays = minfo ? minfo.days : 31;
+
+  meta.textContent = `${totalDays} ימים · ${monthPosts.length} פוסטים`;
+
+  let html = `
+    <div class="gantt-week-markers">
+      <div></div>
+      <div class="week-labels">
+        <span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>${totalDays}</span>
+      </div>
+      <div></div>
+    </div>`;
+
+  if (!monthPosts.length) {
+    html += `<div class="gantt-empty">אין פוסטים לחודש זה עדיין · לחץ "+ הוסף פוסט" כדי להתחיל</div>`;
+  } else {
+    const fbCount = { count: 0 }, igCount = { count: 0 };
+    monthPosts.forEach(p => {
+      const pct = ((p.day - 1) / totalDays * 100).toFixed(1);
+      const width = (8 / totalDays * 100 + 4).toFixed(1);
+      const cls   = p.platform === 'facebook' ? 'fb-bar' : 'ig-bar';
+      const icon  = p.platform === 'facebook' ? '👍' : '📸';
+      const col   = p.platform === 'facebook' ? '#60a5fa' : '#fdba74';
+
+      if (p.platform === 'facebook') { fbCount.count++; }
+      else                           { igCount.count++;  }
+
+      const label = p.platform === 'facebook'
+        ? `Facebook #${fbCount.count + igCount.count === 1 && fbCount.count === 1 ? '' : fbCount.count}`
+        : `Instagram #${igCount.count}`;
+
+      const shortText = p.text.length > 22 ? p.text.slice(0, 22) + '…' : p.text;
+
+      html += `
+        <div class="gantt-row">
+          <div class="gantt-label" style="color:${col}">${icon} ${label}</div>
+          <div class="gantt-track" onclick="openModal(${p.id})">
+            <div class="gantt-bar ${cls}" style="right:${pct}%;width:${width}%" title="${escHtml(p.text)}">
+              ${p.day} · ${shortText}
+            </div>
+          </div>
+          <button class="gantt-row-delete" title="מחק פוסט" onclick="deletePost(${p.id})">✕</button>
+        </div>`;
+    });
+    html += `<div class="gantt-hint">◾ לחצו על בר לעריכה · ✕ למחיקה</div>`;
+  }
+
+  body.innerHTML = html;
+}
+
+function renderPostCards() {
+  const monthPosts = posts.filter(p => p.month === activeMonth).sort((a,b) => a.day - b.day);
+  const list = document.getElementById('postsList');
+  const minfo = MONTHS.find(m => m.key === activeMonth);
+
+  if (!monthPosts.length) {
+    list.innerHTML = `<div class="posts-empty">אין פוסטים לחודש זה עדיין</div>`;
+    return;
+  }
+
+  list.innerHTML = monthPosts.map(p => {
+    const isFb   = p.platform === 'facebook';
+    const badgeCls = isFb ? 'fb' : 'ig';
+    const cardCls  = isFb ? 'facebook' : 'instagram';
+    const icon     = isFb ? '👍' : '📸';
+    const name     = isFb ? 'Facebook' : 'Instagram';
+    const dayName  = getDayName(minfo, p.day);
+
+    return `
+      <div class="post-card ${cardCls}" onclick="openModal(${p.id})">
+        <div class="platform-badge ${badgeCls}">
+          <span class="platform-icon">${icon}</span>
+          <span class="platform-name">${name}</span>
+        </div>
+        <div class="post-content">
+          <div class="post-date"><span class="dot"></span>${p.day} ב${MONTH_NAMES_HE[minfo.month]} ${minfo.year} · ${dayName}</div>
+          <div class="post-text">${escHtml(p.text)}</div>
+        </div>
+        <div class="post-actions">
+          <button class="btn btn-edit" onclick="event.stopPropagation();openModal(${p.id})">✏</button>
+          <button class="btn btn-danger" onclick="event.stopPropagation();deletePost(${p.id})">🗑</button>
+        </div>
+        <div class="post-preview"></div>
+      </div>`;
+  }).join('');
+}
+
+function renderCalendar() {
+  const minfo = MONTHS.find(m => m.key === activeMonth);
+  if (!minfo) return;
+  const monthPosts = posts.filter(p => p.month === activeMonth);
+  const postDays = {};
+  monthPosts.forEach(p => {
+    if (!postDays[p.day]) postDays[p.day] = [];
+    postDays[p.day].push(p.platform);
+  });
+
+  document.getElementById('calTitle').textContent = `📅 ${MONTH_NAMES_HE[minfo.month]} ${minfo.year}`;
+  document.getElementById('calBadge').textContent = `${monthPosts.length} פוסטים מתוכננים`;
+
+  // In RTL Hebrew calendar: columns are שבת שישי חמישי רביעי שלישי שני ראשון (Sat=0 … Sun=6)
+  // JS getDay(): 0=Sun,1=Mon,…,6=Sat
+  // Map JS day to RTL column index: Sun→6, Mon→5, Tue→4, Wed→3, Thu→2, Fri→1, Sat→0
+  const d = new Date(minfo.year, minfo.month, 1);
+  const jsDow = d.getDay(); // 0=Sun
+  const rtlCol = [6, 5, 4, 3, 2, 1, 0][jsDow]; // leading empties
+
+  let html = `
+    <div class="cal-day-name">שבת</div>
+    <div class="cal-day-name">שישי</div>
+    <div class="cal-day-name">חמישי</div>
+    <div class="cal-day-name">רביעי</div>
+    <div class="cal-day-name">שלישי</div>
+    <div class="cal-day-name">שני</div>
+    <div class="cal-day-name">ראשון</div>`;
+
+  for (let i = 0; i < rtlCol; i++) html += `<div class="cal-cell empty"></div>`;
+
+  for (let day = 1; day <= minfo.days; day++) {
+    const platforms = postDays[day] || [];
+    const hasPosts  = platforms.length > 0;
+    const dots = platforms.map(pl => `<span class="pdot ${pl === 'facebook' ? 'fb' : 'ig'}"></span>`).join('');
+    html += `<div class="cal-cell${hasPosts ? ' has-post' : ''}" ${hasPosts ? `onclick="openFirstPostOnDay(${day})"` : ''}>
+      <span class="day-num">${day}</span>
+      ${hasPosts ? `<div class="post-dots">${dots}</div>` : ''}
+    </div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function renderYearly() {
+  const grid = document.getElementById('monthsGrid');
+  const note = document.getElementById('yearlyNote');
+  const activeMonths = MONTHS.filter(m => posts.some(p => p.month === m.key));
+
+  grid.innerHTML = MONTHS.map(m => {
+    const count   = posts.filter(p => p.month === m.key).length;
+    const isActive = count > 0;
+    const isCurrent = m.key === activeMonth;
+    const cls = [
+      'month-pill',
+      isActive ? 'active' : 'empty-m',
+      isCurrent ? 'current' : ''
+    ].join(' ');
+    return `<div class="${cls}" onclick="switchMonth('${m.key}')" style="${isCurrent ? 'outline:2px solid var(--accent);outline-offset:2px' : ''}">
+      <div class="month-name">${m.label}</div>
+      <div class="month-count">${isActive ? `✅ ${count} פוסטים` : 'ממתין לתוכן'}</div>
+    </div>`;
+  }).join('');
+
+  const filled = activeMonths.length;
+  note.textContent = filled
+    ? `💡 ${filled} חודש${filled > 1 ? 'ים' : ''} עם תוכן מתוכנן מתוך ${MONTHS.length}.`
+    : '💡 עדיין אין פוסטים מתוכננים. לחצו "+ הוסף פוסט" להתחיל.';
+
+  document.getElementById('dashTitle').textContent =
+    `גאנט תוכן – ${MONTHS.find(m=>m.key===activeMonth)?.label || ''}`;
+}
+
+// ─── NAVIGATION ─────────────────────────────────────────
+function switchMonth(key) {
+  activeMonth = key;
+  render();
+}
+
+function openFirstPostOnDay(day) {
+  const p = posts.find(post => post.month === activeMonth && post.day === day);
+  if (p) openModal(p.id);
+}
+
+// ─── MODAL ──────────────────────────────────────────────
+function openModal(id = null) {
+  editingId = id;
+  formPlatform = 'facebook';
+
+  if (id !== null) {
+    const p = posts.find(post => post.id === id);
+    if (!p) return;
+    formPlatform = p.platform;
+    document.getElementById('fDay').value   = p.day;
+    document.getElementById('fMonth').value = p.month;
+    document.getElementById('fText').value  = p.text;
+    document.getElementById('modalTitle').textContent = 'ערוך פוסט';
+    document.getElementById('modalDeleteBtn').style.display = 'inline-flex';
+  } else {
+    document.getElementById('fDay').value   = '';
+    document.getElementById('fMonth').value = activeMonth;
+    document.getElementById('fText').value  = '';
+    document.getElementById('modalTitle').textContent = 'הוסף פוסט חדש';
+    document.getElementById('modalDeleteBtn').style.display = 'none';
+  }
+
+  updatePlatformUI();
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('fText').focus(), 200);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingId = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function selectPlatform(p) {
+  formPlatform = p;
+  updatePlatformUI();
+}
+
+function updatePlatformUI() {
+  document.getElementById('optFb').className = 'platform-option' + (formPlatform === 'facebook' ? ' selected-fb' : '');
+  document.getElementById('optIg').className = 'platform-option' + (formPlatform === 'instagram' ? ' selected-ig' : '');
+}
+
+function savePost() {
+  const day   = parseInt(document.getElementById('fDay').value, 10);
+  const month = document.getElementById('fMonth').value;
+  const text  = document.getElementById('fText').value.trim();
+
+  if (!day || day < 1 || day > 31) { showToast('⚠ יש להזין יום תקין (1–31)'); return; }
+  if (!text) { showToast('⚠ יש להזין תוכן לפוסט'); return; }
+
+  if (editingId !== null) {
+    const idx = posts.findIndex(p => p.id === editingId);
+    if (idx >= 0) {
+      posts[idx] = { ...posts[idx], platform: formPlatform, month, day, text };
+      showToast('✅ הפוסט עודכן בהצלחה');
+    }
+  } else {
+    posts.push({ id: nextId(), platform: formPlatform, month, day, text });
+    showToast('✅ הפוסט נוסף בהצלחה');
+  }
+
+  activeMonth = month;
+  closeModal();
+  render();
+}
+
+function deletePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  showToast('🗑 הפוסט נמחק');
+  render();
+}
+
+function deleteCurrentPost() {
+  if (editingId !== null) {
+    deletePost(editingId);
+    closeModal();
+  }
+}
+
+// ─── EXPORT ─────────────────────────────────────────────
+function exportData() {
+  const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gantt-posts.json';
+  a.click();
+  showToast('⬇ JSON הורד בהצלחה');
+}
+
+// ─── UTILS ──────────────────────────────────────────────
+function getDayName(minfo, day) {
+  const d = new Date(minfo.year, minfo.month, day);
+  return DAY_NAMES_HE[d.getDay() === 0 ? 6 : d.getDay() - 1] || '';
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Keyboard: Escape closes modal, Ctrl+Enter saves
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    if (document.getElementById('modalOverlay').classList.contains('open')) savePost();
+  }
+});
+
+// ─── INIT ────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
